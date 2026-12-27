@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: 'self'">
+<title>Frame Window · 画框放映</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#13212b;color:#eef6fa;font:16px/1.6 system-ui,sans-serif}
+main{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{padding:14px 4vw;justify-content:space-between;background:#1b303e}
+strong{letter-spacing:1px}strong span{color:#83e6bf}
+button,select,a{font:inherit;min-height:44px;border:1px solid #587383;border-radius:8px;padding:8px 14px;background:#223e50;color:white;cursor:pointer;text-decoration:none;max-width:100%}
+#open{background:#83e6bf;color:#102c29;border-color:transparent;font-weight:bold}
+:focus-visible{outline:3px solid #ffce70;outline-offset:3px}button:disabled{opacity:.45;cursor:default}
+section{display:grid;place-items:center;padding:3vh 4vw;text-align:center}
+h1{font-size:clamp(26px,4vw,48px);margin:0 0 16px}p,output{color:#c4d5df;overflow-wrap:anywhere}
+canvas{max-width:92vw;max-height:70dvh}nav{max-width:100%}select{max-width:min(50vw,360px)}
+section:fullscreen{background:#10191f;padding:0}section:fullscreen canvas{max-width:100vw;max-height:100vh}
+[hidden]{display:none}
+</style>
+<main>
+<header><strong><span>▣</span> Frame Window</strong><nav>
+<input id="file" type="file" accept=".excalidraw,.json" hidden>
+<button id="open">打开画布</button><button id="demo">示例</button>
+</nav></header>
+<section id="stage">
+<div id="intro"><h1>画框里有什么，就放映什么</h1>
+<p>拖入 .excalidraw 文件，按画框范围放映。<br>未绑定的批注也会显示，分享前请检查画面。</p>
+<p>本地处理 · 不修改原文件</p></div>
+<canvas id="page" hidden></canvas>
+</section>
+<footer><output id="status">左右方向键翻页 · F 全屏 · Esc 退出全屏</output>
+<nav id="controls" hidden><button id="prev" aria-label="上一页">←</button><select id="list" aria-label="选择画框"></select><button id="next" aria-label="下一页">→</button>
+<button id="full">全屏</button><a id="save" hidden>保存 PNG</a></nav></footer>
+</main>
+<script src="react.js"></script><script src="dom.js"></script><script src="fonts.js"></script><script src="candidate.js"></script><script src="app.js"></script></html>
